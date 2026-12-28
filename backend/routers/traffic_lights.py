@@ -1,4 +1,5 @@
-from fastapi import APIRouter, status
+from fastapi import APIRouter, HTTPException, status
+from sqlalchemy import select
 
 from backend.dependencies import db_dependency
 from backend.models.traffic_light import TrafficLight
@@ -16,3 +17,29 @@ def create_traffic_light(db: db_dependency, traffic_light: TrafficLightCreate):
     db.commit()
     db.refresh(db_traffic_light)
     return db_traffic_light
+
+
+@router.get("/", response_model=list[TrafficLightResponse])
+def get_traffic_lights(db: db_dependency):
+    return db.scalars(select(TrafficLight)).all()
+
+
+@router.get("/{traffic_light_id}", response_model=TrafficLightResponse)
+def get_traffic_light(traffic_light_id: int, db: db_dependency):
+    traffic_light = db.get(TrafficLight, traffic_light_id)
+    if traffic_light is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="Traffic light not found"
+        )
+    return traffic_light
+
+
+@router.delete("/{traffic_light_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_traffic_light(traffic_light_id: int, db: db_dependency):
+    traffic_light = db.get(TrafficLight, traffic_light_id)
+    if traffic_light is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="Traffic light not found"
+        )
+    db.delete(traffic_light)
+    db.commit()
