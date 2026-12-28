@@ -1,5 +1,13 @@
 from sqlalchemy import Column, Integer, String
 from backend.database import Base
+from enum import Enum
+from sqlalchemy import Enum as SQLAlchemyEnum
+
+
+class TrafficLightStatus(str, Enum):
+    RED = "red"
+    YELLOW = "yellow"
+    GREEN = "green"
 
 
 class TrafficLight(Base):
@@ -7,4 +15,4 @@ class TrafficLight(Base):
 
     id = Column(Integer, primary_key=True, index=True)
     name = Column(String, index=True)
-    status = Column(String)
+    status = Column(SQLAlchemyEnum(TrafficLightStatus), nullable=False)
