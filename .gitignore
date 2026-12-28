@@ -1,0 +1,3 @@
+# SQLite database and temporary files
+/annotator.db
+/annotator.db-*
