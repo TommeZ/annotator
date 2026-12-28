@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String
+from sqlalchemy import Column, Integer
 from backend.database import Base
 from enum import Enum
 from sqlalchemy import Enum as SQLAlchemyEnum
@@ -14,5 +14,4 @@ class TrafficLight(Base):
     __tablename__ = "traffic_lights"
 
     id = Column(Integer, primary_key=True, index=True)
-    name = Column(String, index=True)
     status = Column(SQLAlchemyEnum(TrafficLightStatus), nullable=False)
