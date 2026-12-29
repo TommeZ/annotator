@@ -3,17 +3,26 @@
 import { fetchTrafficLights } from "@/lib/api";
 import { useEffect, useState } from "react";
 import type { TrafficLight } from "@/lib/types";
-import { AnnotationSection } from "./components/AnnotationSection";
+import { TrafficLightSection } from "./components/TrafficLightSection";
 
 export default function Home() {
   const [trafficLights, setTrafficLights] = useState<TrafficLight[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
-  useEffect(() => {
+  function handleRefresh() {
+    setIsLoading(true);
+    getTrafficLights();
+  }
+
+  function getTrafficLights() {
     fetchTrafficLights()
       .then(setTrafficLights)
       .catch((error) => console.error("Error fetching traffic lights:", error))
       .finally(() => setIsLoading(false));
+  }
+
+  useEffect(() => {
+    getTrafficLights();
   }, []);
 
   if (isLoading) {
@@ -22,7 +31,7 @@ export default function Home() {
 
   return (
     <main>
-      <AnnotationSection items={trafficLights} />
+      <TrafficLightSection onRefresh={handleRefresh} items={trafficLights} />
     </main>
   );
 }
