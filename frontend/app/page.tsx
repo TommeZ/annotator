@@ -2,9 +2,11 @@
 
 import { fetchTrafficLights } from "@/lib/api";
 import { useEffect, useState } from "react";
+import type { TrafficLight } from "@/lib/types";
+import { AnnotationSection } from "./components/AnnotationSection";
 
 export default function Home() {
-  const [trafficLights, setTrafficLights] = useState([]);
+  const [trafficLights, setTrafficLights] = useState<TrafficLight[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -20,16 +22,7 @@ export default function Home() {
 
   return (
     <main>
-      <h1>Traffic Lights</h1>
-
-      <ul>
-        {trafficLights.map((trafficLight) => (
-          <li key={trafficLight.id}>
-            <p>ID: {trafficLight.id}</p>
-            <p>Status: {trafficLight.status}</p>
-          </li>
-        ))}
-      </ul>
+      <AnnotationSection items={trafficLights} />
     </main>
   );
 }
