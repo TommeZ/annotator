@@ -1,4 +1,6 @@
-export async function fetchTrafficLights() {
+import type { TrafficLight } from "./types";
+
+export async function fetchTrafficLights(): Promise<TrafficLight[]> {
   const response = await fetch("http://localhost:8000/traffic-lights/");
 
   if (!response.ok) {
