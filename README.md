@@ -9,8 +9,8 @@ Run each section in a separate terminal from the project root.
 ```bash
 python3 -m venv backend/.venv
 source backend/.venv/bin/activate
-python -m pip install -r backend/requirements.txt
-python -m uvicorn backend.main:app --reload
+python3 -m pip install -r backend/requirements.txt
+python3 -m uvicorn backend.main:app --reload
 ```
 
 ## Frontend (Next.js)
