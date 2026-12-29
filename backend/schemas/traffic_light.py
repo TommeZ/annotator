@@ -3,6 +3,7 @@ from backend.models.traffic_light import TrafficLightStatus
 
 
 class TrafficLightBase(BaseModel):
+    name: str = "Traffic light"
     status: TrafficLightStatus
 
 

@@ -12,7 +12,9 @@ router = APIRouter(prefix="/traffic-lights", tags=["Traffic Lights"])
     "/", response_model=TrafficLightResponse, status_code=status.HTTP_201_CREATED
 )
 def create_traffic_light(db: db_dependency, traffic_light: TrafficLightCreate):
-    db_traffic_light = TrafficLight(status=traffic_light.status)
+    db_traffic_light = TrafficLight(
+        name=traffic_light.name, status=traffic_light.status
+    )
     db.add(db_traffic_light)
     db.commit()
     db.refresh(db_traffic_light)
