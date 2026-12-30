@@ -1,5 +1,11 @@
 import { TrafficLight } from "@/lib/types";
 
+const statusStyles = {
+  red: { label: "Red", dot: "bg-red-500" },
+  yellow: { label: "Amber", dot: "bg-amber-500" },
+  green: { label: "Green", dot: "bg-green-500" },
+};
+
 export function TrafficLightSection({
   items,
   onRefresh,
@@ -14,7 +20,18 @@ export function TrafficLightSection({
 
   return (
     <section className="m-4 rounded-2xl border border-gray-200 bg-white p-6 text-gray-900">
-      <div className="grid grid-cols-4 gap-4 sm:grid-cols-4">
+      <div className="mb-4 flex items-center justify-between border-b border-gray-200 pb-4">
+        <h2 className="text-lg font-semibold">Traffic Light Annotations</h2>
+
+        <button
+          onClick={onRefresh}
+          className="cursor-pointer rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium hover:bg-gray-100"
+        >
+          Refresh
+        </button>
+      </div>
+
+      <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
         <div className="rounded-xl bg-gray-50 p-4 text-center">
           <p className="text-sm text-gray-600">Total</p>
           <p className="mt-2 text-2xl font-semibold">{total}</p>
@@ -34,22 +51,31 @@ export function TrafficLightSection({
         </div>
       </div>
 
-      <button
-        onClick={onRefresh}
-        className="mt-4 cursor-pointer rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium hover:bg-gray-100"
-      >
-        Refresh
-      </button>
+      <input
+        type="search"
+        placeholder="Search traffic lights..."
+        className="mt-4 w-full rounded-lg border border-gray-300 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-blue-500"
+      />
 
-      <ul>
+      <ul className="mt-4 divide-y divide-gray-200">
         {items.map((item) => (
-          <li key={item.id}>
-            <h2>{item.name}</h2>
-            <p>ID: {item.id}</p>
-            <p>Status: {item.status}</p>
+          <li key={item.id} className="flex items-center gap-3 py-4">
+            <span
+              aria-hidden="true"
+              className={`size-3 shrink-0 rounded-full ${statusStyles[item.status].dot}`}
+            />
+            <h3 className="font-semibold">{item.name}</h3>
+
+            <p className="ml-auto text-sm text-gray-600">
+              {statusStyles[item.status].label}
+            </p>
           </li>
         ))}
       </ul>
+
+      <p className="border-t border-gray-200 pt-4 text-sm text-gray-600">
+        Showing {items.length} of {total}
+      </p>
     </section>
   );
 }
