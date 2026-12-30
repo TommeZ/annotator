@@ -1,4 +1,8 @@
-import { TrafficLight } from "@/lib/types";
+"use client";
+
+import type { TrafficLight } from "@/lib/types";
+import { useEffect, useState } from "react";
+import { fetchTrafficLights } from "@/lib/api";
 
 const statusStyles = {
   red: { label: "Red", dot: "bg-red-500" },
@@ -6,17 +10,39 @@ const statusStyles = {
   green: { label: "Green", dot: "bg-green-500" },
 };
 
-export function TrafficLightSection({
-  items,
-  onRefresh,
-}: {
-  items: TrafficLight[];
-  onRefresh: () => void;
-}) {
-  const total = items.length;
-  const red = items.filter((item) => item.status === "red").length;
-  const amber = items.filter((item) => item.status === "yellow").length;
-  const green = items.filter((item) => item.status === "green").length;
+export function TrafficLightSection() {
+  const [trafficLights, setTrafficLights] = useState<TrafficLight[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [query, setQuery] = useState("");
+
+  const total = trafficLights.length;
+  const red = trafficLights.filter((item) => item.status === "red").length;
+  const amber = trafficLights.filter((item) => item.status === "yellow").length;
+  const green = trafficLights.filter((item) => item.status === "green").length;
+
+  function handleRefresh() {
+    setIsLoading(true);
+    getTrafficLights();
+  }
+
+  function getTrafficLights() {
+    fetchTrafficLights()
+      .then(setTrafficLights)
+      .catch((error) => console.error("Error fetching traffic lights:", error))
+      .finally(() => setIsLoading(false));
+  }
+
+  useEffect(() => {
+    getTrafficLights();
+  }, []);
+
+  if (isLoading) {
+    return <p>Loading traffic lights...</p>;
+  }
+
+  const filtered = trafficLights.filter((item) =>
+    item.name.toLowerCase().includes(query.toLowerCase()),
+  );
 
   return (
     <section className="m-4 rounded-2xl border border-gray-200 bg-white p-6 text-gray-900">
@@ -24,7 +50,7 @@ export function TrafficLightSection({
         <h2 className="text-lg font-semibold">Traffic Light Annotations</h2>
 
         <button
-          onClick={onRefresh}
+          onClick={handleRefresh}
           className="cursor-pointer rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium hover:bg-gray-100"
         >
           Refresh
@@ -53,12 +79,14 @@ export function TrafficLightSection({
 
       <input
         type="search"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
         placeholder="Search traffic lights..."
         className="mt-4 w-full rounded-lg border border-gray-300 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-blue-500"
       />
 
       <ul className="mt-4 divide-y divide-gray-200">
-        {items.map((item) => (
+        {filtered.map((item) => (
           <li key={item.id} className="flex items-center gap-3 py-4">
             <span
               aria-hidden="true"
@@ -74,7 +102,7 @@ export function TrafficLightSection({
       </ul>
 
       <p className="border-t border-gray-200 pt-4 text-sm text-gray-600">
-        Showing {items.length} of {total}
+        Showing {filtered.length} of {total}
       </p>
     </section>
   );
