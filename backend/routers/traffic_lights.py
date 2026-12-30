@@ -1,5 +1,5 @@
 from fastapi import APIRouter, HTTPException, status
-from sqlalchemy import select
+from sqlalchemy import func, select
 
 from backend.dependencies import db_dependency
 from backend.models.traffic_light import TrafficLight
@@ -19,6 +19,11 @@ def create_traffic_light(db: db_dependency, traffic_light: TrafficLightCreate):
     db.commit()
     db.refresh(db_traffic_light)
     return db_traffic_light
+
+
+# @router.get("/count", response_model=int)
+# def get_traffic_light_count(db: db_dependency):
+#     return db.scalar(select(func.count()).select_from(TrafficLight))
 
 
 @router.get("/", response_model=list[TrafficLightResponse])
