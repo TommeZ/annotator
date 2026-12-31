@@ -1,4 +1,4 @@
-import { TrafficLightSection } from "./components/TrafficLightSection";
+import { TrafficLightSection } from "@/components/TrafficLightSection";
 
 export default function Home() {
   return (

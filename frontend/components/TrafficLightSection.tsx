@@ -3,6 +3,7 @@
 import type { TrafficLight } from "@/lib/types";
 import { useEffect, useState } from "react";
 import { fetchTrafficLights } from "@/lib/api";
+import { TrafficLightSummary } from "./TrafficLightSummary";
 
 const statusStyles = {
   red: { label: "Red", dot: "bg-red-500" },
@@ -57,25 +58,12 @@ export function TrafficLightSection() {
         </button>
       </div>
 
-      <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
-        <div className="rounded-xl bg-gray-50 p-6 text-center">
-          <p className="text-sm text-gray-600">Total</p>
-          <p className="mt-3 text-2xl font-semibold">{total}</p>
-        </div>
-
-        <div className="rounded-xl bg-gray-50 p-6 text-center">
-          <p className="text-sm text-gray-600">Red</p>
-          <p className="mt-3 text-2xl font-semibold text-red-500">{red}</p>
-        </div>
-        <div className="rounded-xl bg-gray-50 p-6 text-center">
-          <p className="text-sm text-gray-600">Amber</p>
-          <p className="mt-3 text-2xl font-semibold text-amber-500">{amber}</p>
-        </div>
-        <div className="rounded-xl bg-gray-50 p-6 text-center">
-          <p className="text-sm text-gray-600">Green</p>
-          <p className="mt-4 text-2xl font-semibold text-green-500">{green}</p>
-        </div>
-      </div>
+      <TrafficLightSummary
+        total={total}
+        red={red}
+        amber={amber}
+        green={green}
+      />
 
       <input
         type="search"
