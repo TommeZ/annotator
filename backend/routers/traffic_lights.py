@@ -4,6 +4,7 @@ from sqlalchemy import func, select
 from backend.dependencies import db_dependency
 from backend.models.traffic_light import TrafficLight
 from backend.schemas.traffic_light import TrafficLightCreate, TrafficLightResponse
+from backend.utils.decorators import log_execution_time
 
 router = APIRouter(prefix="/traffic-lights", tags=["Traffic Lights"])
 
@@ -27,6 +28,7 @@ def create_traffic_light(db: db_dependency, traffic_light: TrafficLightCreate):
 
 
 @router.get("/", response_model=list[TrafficLightResponse])
+@log_execution_time
 def get_traffic_lights(db: db_dependency):
     return db.scalars(select(TrafficLight)).all()
 
