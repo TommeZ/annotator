@@ -1,3 +1,5 @@
+import React from "react";
+
 type TrafficLightSummaryProps = {
   total: number;
   red: number;
@@ -5,7 +7,7 @@ type TrafficLightSummaryProps = {
   green: number;
 };
 
-export function TrafficLightSummary({
+function TrafficLightSummary({
   total,
   red,
   amber,
@@ -33,3 +35,5 @@ export function TrafficLightSummary({
     </div>
   );
 }
+
+export default React.memo(TrafficLightSummary);

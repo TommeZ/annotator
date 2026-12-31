@@ -3,7 +3,7 @@
 import type { TrafficLight } from "@/lib/types";
 import { useEffect, useState } from "react";
 import { fetchTrafficLights } from "@/lib/api";
-import { TrafficLightSummary } from "./TrafficLightSummary";
+import TrafficLightSummary from "./TrafficLightSummary";
 
 const statusStyles = {
   red: { label: "Red", dot: "bg-red-500" },
